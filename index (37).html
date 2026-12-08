@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мавка веде в ліс</title>
+<meta name="claude:search" content="Інтерактивна вікторина для учнів за драмою-феєрією Лесі Українки «Лісова пісня». Мавка веде читача казковим лісом крізь весну, літо й осінь, описує героїв твору цитатами, а учень обирає правильну відповідь і читає пояснення до кожного варіанта. Яскрава ілюстрація лісу, фіолетово-лавандова стилістика навчального конспекту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тепла, казкова, навчальна — Мавка говорить з учнем
+   IDEA: сторінка поводиться як стежка в лісі; кожна відповідь — крок углиб, від весни до осені
+   PICTURE: великий шаруватий ліс із вербою, озером, світлячками; Мавка йде стежкою, пори року змінюються
+   COLOUR and TYPE: лаванда #f1e6fa, фіолет #a234d9, білі картки з фіолетовою рамкою; Open Sans, як у конспекті
+   LAYOUT: сцена на всю ширину, під нею одна колонка розмови з Мавкою та варіантами */
+:root{color-scheme:light dark;--bg:light-dark(#f1e6fa,#1c1024);--card:light-dark(#fff,#2a1836);--ink:light-dark(#1e1a24,#f3eaf9);--soft:light-dark(#5c5068,#c9b8d6);--pur:light-dark(#a234d9,#c27bf0);--pur2:light-dark(#d9b8ef,#5a3672);--pale:light-dark(#e6d2f5,#3a2449);--ok:light-dark(#2f8a3e,#7fd68c);--okbg:light-dark(#e7f6e9,#1d3522);--no:light-dark(#c0392b,#ff8f82);--nobg:light-dark(#fbeaea,#3b1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--pur);color:#fff;font-weight:700;border-radius:14px;padding:8px 22px 8px 10px}
+.chev{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.chev svg{width:14px;height:14px}
+q,.q{font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--bg);padding:18px max(3vw,10px) 0}
+.hero-top{display:flex;justify-content:center;margin-bottom:12px}
+.hero-top .pill{font-size:clamp(20px,3.2vw,28px);padding:10px 28px 10px 12px}
+.hero-top .chev{width:38px;height:38px}
+.scene{max-width:1240px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--pur);box-shadow:0 14px 40px -18px #7a2bb0;aspect-ratio:12/5.4;width:100%;position:relative;background:#2b1a4a}
+@media(max-width:600px){.scene{aspect-ratio:auto;height:300px;border-radius:20px}}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.season{position:absolute;left:14px;top:12px;background:#ffffffe6;color:#6b1f99;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px}
+.scene *{transition:fill 1.2s ease,stop-color 1.2s ease,opacity 1.2s ease}
+#mavka{transition:transform 1.6s cubic-bezier(.45,.05,.3,1)}
+.ff{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+</style>
+<header class="hero">
+  <div class="hero-top"><span class="pill"><span class="chev"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="#a234d9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>«Лісова пісня»</span></div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-label="Казковий ліс над озером, Мавка йде лісовою стежкою">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7d5bd6"/><stop id="s2" offset=".6" stop-color="#f2a6d3"/><stop id="s3" offset="1" stop-color="#ffe3b8"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop id="w1" offset="0" stop-color="#8fd3ff"/><stop id="w2" offset="1" stop-color="#3f6fc4"/></linearGradient>
+        <radialGradient id="mglow"><stop offset="0" stop-color="#d8ffe0" stop-opacity=".9"/><stop offset="1" stop-color="#d8ffe0" stop-opacity="0"/></radialGradient>
+        <symbol id="pine" viewBox="0 0 100 220"><rect x="45" y="170" width="10" height="50" fill="#4a2e22"/><path d="M50 0 L82 70 H64 L92 125 H70 L100 180 H0 L30 125 H8 L36 70 H18Z" style="fill:var(--t)"/><path d="M50 0 L82 70 H64 L92 125 H70 L100 180 H50Z" fill="#000" opacity=".16"/></symbol>
+        <symbol id="oak" viewBox="0 0 160 220"><path d="M72 120 Q70 180 62 220 H98 Q90 180 88 120Z" fill="#5a3826"/><circle cx="80" cy="70" r="58" style="fill:var(--t)"/><circle cx="40" cy="104" r="40" style="fill:var(--t)"/><circle cx="122" cy="100" r="42" style="fill:var(--t)"/><circle cx="104" cy="58" r="34" fill="#000" opacity=".12"/><circle cx="58" cy="50" r="22" fill="#fff" opacity=".14"/></symbol>
+      </defs>
+      <rect width="1200" height="540" fill="url(#sky)"/>
+      <circle id="sun" cx="960" cy="110" r="150" fill="url(#halo)"/>
+      <circle id="sunc" cx="960" cy="110" r="44" fill="#fff6d6"/>
+      <g fill="#fff" opacity=".7" id="stars"><circle cx="120" cy="60" r="2"/><circle cx="300" cy="40" r="1.6"/><circle cx="520" cy="80" r="2"/><circle cx="700" cy="36" r="1.5"/><circle cx="1110" cy="70" r="2"/><circle cx="820" cy="150" r="1.4"/><circle cx="420" cy="140" r="1.3"/></g>
+      <path id="hill1" d="M0 300 Q160 220 330 270 T680 250 T1000 260 T1200 240 V540 H0Z" fill="#6a4fb6" opacity=".55"/>
+      <g id="far" style="--t:var(--l3)"></g>
+      <path id="ground" d="M0 360 Q300 320 600 350 T1200 340 V540 H0Z" fill="#3d8a4c"/>
+      <ellipse cx="760" cy="420" rx="250" ry="42" fill="url(#lake)"/>
+      <ellipse cx="740" cy="410" rx="120" ry="8" fill="#fff" opacity=".35"/>
+      <g id="near" style="--t:var(--l1)"></g>
+      <g class="sway" id="willow">
+        <path d="M555 470 Q548 380 560 300 Q565 260 590 245 Q612 262 618 300 Q628 380 622 470Z" fill="#6b4a33"/>
+        <g id="wbr"></g>
+      </g>
+      <path id="path" d="M0 540 Q200 470 380 470 Q620 470 820 480 Q1000 490 1200 470 V540Z" fill="#c9a46a" opacity=".85"/>
+      <g id="flowers"></g>
+      <g id="mavka" style="transform:translate(120px,0)">
+        <circle cx="0" cy="410" r="70" fill="url(#mglow)"/>
+        <path d="M-12 368 Q-30 420 -34 470 Q0 482 34 470 Q30 420 12 368Z" fill="#7be08c"/>
+        <path d="M-12 368 Q-30 420 -34 470 Q-14 476 0 476 Q-6 420 -2 368Z" fill="#43b35a"/>
+        <path d="M-10 336 Q-26 360 -24 420 Q-18 400 -12 372Z M10 336 Q26 360 22 418 Q18 398 12 372Z" fill="#1a2620"/>
+        <circle cx="0" cy="346" r="15" fill="#f6dcc9"/>
+        <path d="M-15 344 Q-14 326 0 326 Q14 326 15 344 Q8 334 0 336 Q-8 334 -15 344Z" fill="#1a2620"/>
+        <path d="M-17 334 Q0 324 17 334" fill="none" stroke="#3aa64e" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="-11" cy="331" r="4" fill="#ffd34d"/><circle cx="0" cy="327" r="4" fill="#ff7eb6"/><circle cx="11" cy="331" r="4" fill="#b98cff"/>
+        <path d="M12 380 Q30 390 40 380" stroke="#f6dcc9" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M-12 380 Q-24 400 -20 418" stroke="#f6dcc9" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="ffs" fill="#fff59a"></g>
+    </svg>
+    <span class="season" id="season">Пролог · провесна</span>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 56px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.track{flex:1;height:12px;border-radius:99px;background:var(--pale);overflow:hidden}
+.fill{height:100%;width:0;background:var(--pur);border-radius:99px;transition:width .6s}
+.bar b{font-size:14px;color:var(--pur);white-space:nowrap}
+.card{background:var(--card);border:2px solid var(--pur2);border-radius:24px;padding:clamp(18px,3vw,28px);margin-bottom:16px}
+.head{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.head .pill{font-size:17px;padding:6px 18px 6px 8px}
+.head .chev{width:26px;height:26px}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.1;margin:0 0 10px;color:var(--pur);text-wrap:balance}
+.say p{margin:0 0 10px}
+.say ul{list-style:none;padding:0;margin:0}
+.say li{position:relative;padding-left:28px;margin-bottom:8px}
+.say li::before,.opt::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--pur) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M5 3l4 4-4 4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.quote{border-left:4px solid var(--pur);background:var(--pale);border-radius:0 16px 16px 0;padding:12px 16px;margin:12px 0;font-style:italic}
+.ask{font-weight:700;margin:14px 0 4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.opt{position:relative;text-align:left;font-family:inherit;font-weight:600;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:2px solid var(--pur2);border-radius:16px;padding:12px 14px 12px 44px;min-height:52px;cursor:pointer}
+.opt::before{left:14px;top:50%;margin-top:-9px}
+.opt:hover:not(:disabled){border-color:var(--pur);background:var(--pale)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok::before{background-color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no::before{background-color:var(--no)}
+.ex{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.ex li::before{display:none}
+.ex li{border-radius:14px;padding:10px 14px;background:var(--pale);font-size:15px}
+.ex li.ok{background:var(--okbg);border:1.5px solid var(--ok)}
+.ex li.pick{outline:2px dashed var(--no);outline-offset:-2px}
+.ex b{display:block}
+.verdict{font-weight:800;font-size:18px;margin:16px 0 0}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.btn{font:700 17px "Open Sans",system-ui,sans-serif;background:var(--pur);color:#fff;border:0;border-radius:14px;padding:12px 24px;min-height:48px;cursor:pointer;margin-top:18px;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{filter:brightness(1.08)}
+.final{text-align:center}
+.final .big{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.2;color:var(--pur);font-style:italic;margin:10px 0 14px;text-wrap:balance}
+.score{font-size:18px;font-weight:700}
+</style>
+<main class="wrap">
+  <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><b id="cnt">Початок</b></div>
+  <section id="stage" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const CH='<span class="chev"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="#a234d9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const pill=t=>`<div class="head"><span class="pill">${CH}${t}</span></div>`;
+
+const SEASONS={
+ pro:{n:'Пролог · провесна',s:['#6e58c9','#d99ad0','#ffe6c4'],l1:'#3f9d55',l2:'#58b86a',l3:'#7a6ac4',g:'#4f9c58',w:['#9fdcff','#4b7fd0'],h:'#7d64c0',sun:1,st:.5,wl:'#9fe08f'},
+ spr:{n:'Дія І · рання весна',s:['#5ab0f0','#a8e2ff','#fff2c2'],l1:'#2f9e4a',l2:'#5ec46a',l3:'#6fb7a0',g:'#56b55e',w:['#9fe6ff','#3c86d4'],h:'#7ec08f',sun:1,st:0,wl:'#a6ea8d'},
+ sum:{n:'Дія ІІ · пізнє літо',s:['#3c8fd6','#ffd27a','#ffb060'],l1:'#1f7a3a',l2:'#3c9a3f',l3:'#5f8f4a',g:'#4a8f33',w:['#7fcfe8','#2f6ab0'],h:'#7ea24f',sun:1,st:0,wl:'#7fcf5a'},
+ aut:{n:'Дія ІІІ · пізня осінь',s:['#4b3a8a','#c46aa0','#ff9a5a'],l1:'#c9541f',l2:'#e8962b',l3:'#9b4a6e',g:'#8a6a2f',w:['#8aa6d8','#3a4f8f'],h:'#8a4a7a',sun:1,st:.3,wl:'#e0b84a'},
+ fin:{n:'Розв’язка · вічна пісня',s:['#120a2e','#3b2470','#7a4fb8'],l1:'#244a5a',l2:'#2f6a5a',l3:'#2d2a5a',g:'#203a3a',w:['#4a5fa8','#1a2550'],h:'#2a2058',sun:0,st:1,wl:'#7affc0'}
+};
+
+const Q=[
+ {s:'spr',said:'Цього хлопця я почула раніше, ніж побачила: його сопілка розбудила мене від зимового сну. Подивіться на нього:',q:'Дуже молодий хлопець, гарний, чорнобривий, стрункий, в очах ще є щось дитяче; убраний так само в полотняну одежу, тільки з тоншого полотна.',ask:'Хто це?',
+  o:[['Лукаш','Так! Це Лукаш, коханий Мавки. Він поєднує приземленість і високодуховність; його сопілка пробудила в Мавки душу.'],
+     ['Перелесник','Ні. Перелесник — вогняний дух у червоній одежі, з червонястим, буйно розвіяним волоссям. Він людина лише з вигляду.'],
+     ['Той, що греблі рве','Ні. Той, що греблі рве, — «дуже білявий, синьоокий», а одежа його міниться барвами. А тут — чорнобривий хлопець у полотні.'],
+     ['Куць','Ні. Куць — «молоденький чортик-паничик», лісова нечисть, а не людина в полотняній одежі.']]},
+ {s:'spr',said:'А цей дідусь — господар нашого лісу. Він оберігає лісових істот і застерігав мене, щоб я не наближалася до світу людей.',q:'Малий бородатий дідок, меткий рухами, поважний обличчям; у брунатному вбранні барви кори, у волохатій шапці з куниці.',ask:'Хто це?',
+  o:[['Дядько Лев','Ні. Дядько Лев — людина, старий поліщук у полотняній одежі й сивій свиті, з кловнею в руках.'],
+     ['Лісовик','Правильно! Лісовик — образ старості та поміркованості, головний серед духів лісу. Його вбрання — «барви кори». Саме він за зраду перетворив Лукаша на вовкулаку.'],
+     ['Водяник','Ні. Водяник — древній сивий дід із бородою, в яку вплелося баговиння; на голові в нього корона зі стулок черепашки.'],
+     ['Той, що в скалі сидить','Ні. Той, що в скалі сидить, — «страшне Марище», злий дух підземелля, а не меткий дідок у шапці з куниці.']]},
+ {s:'spr',said:'Серед людей є один, кого ліс поважає. Він не дає зрубати старого дуба, а ми за це не чіпаємо його родини.',q:'…уже старий чоловік, поважний і дуже добрий з виду; по-поліському довге волосся білими хвилями спускається на плечі з-під сивої повстяної шапки-рогатки.',ask:'Хто це?',
+  o:[['Лісовик','Ні. Лісовик — дух лісу, «малий бородатий дідок» у брунатному вбранні, а не поліщук у сивій шапці-рогатці.'],
+     ['Лукаш','Ні. Лукаш — «дуже молодий хлопець», а тут описано старого чоловіка з білим волоссям.'],
+     ['Дядько Лев','Так! Дядько Лев — дядько Лукаша, один із найпозитивніших людських образів. Він уособлює зв’язок людини з природою, гармонію двох світів.'],
+     ['Водяник','Ні. Водяник живе в озері, його шати «барви мулу», а голос «глухий, але дужий».']]},
+ {s:'spr',said:'Цей завжди поруч, як іскра. Він кохає мене й не раз рятував у скрутну хвилину.',q:'Гарний хлопець у червоній одежі, з червонястим, буйно розвіяним, як вітер, волоссям, з чорними бровами, з блискучими очима.',ask:'Хто це?',
+  o:[['Лукаш','Ні. Лукаш убраний у полотняну одежу, а не в червону; він людина, а не дух.'],
+     ['Перелесник','Правильно! Перелесник — вогняний дух, дуже енергійний, жвавий і веселий. Наприкінці він запалює вербу, яку хотіла зрубати Килина.'],
+     ['Куць','Ні. Куць — «чортик-паничик», а не вогняний дух у червоному.'],
+     ['Той, що греблі рве','Ні. Той, що греблі рве, — водяного роду, білявий і синьоокий; його одежа міниться від жовтого до блакитного.']]},
+ {s:'spr',said:'Біля озера живе суворий і справедливий дух води. Він не любить, коли чужі влазять у його володіння.',q:'Він древній, сивий дід, довге волосся і довга біла борода всуміш із баговинням звисають аж по пояс. Шати на ньому — барви мулу, на голові корона із стулок черепашки.',ask:'Хто це?',
+  o:[['Лісовик','Ні. Лісовик носить шапку з куниці й вбрання барви кори, а не корону з черепашок.'],
+     ['Дядько Лев','Ні. Дядько Лев — людина в шапці-рогатці, із ножиком при поясі та торбою через плече.'],
+     ['Той, що в скалі сидить','Ні. Той, що в скалі сидить, — дух підземелля, а не озера.'],
+     ['Водяник','Так! Водяник — суворий, справедливий дух води і батько Русалки. Його корона зі стулок черепашки й баговиння в бороді — знаки водяного світу.']]},
+ {s:'sum',said:'Настало літо. У воді хлюпочеться донька Водяника — підступна й заздрісна, вона намагалася звести зі світу Лукаша.',q:'…на ній два вінки — один більший, зелений, другий маленький, як коронка, перловий, з-під нього спадає серпанок.',ask:'Хто це?',
+  o:[['Русалка Польова','Ні. Русалка Польова — ніжна подруга Мавки, у неї синій вінок із волошок і плащ золотого волосся.'],
+     ['Русалка','Правильно! Русалка, донька Водяника, — підступна, заздрісна, непостійна. Перловий вінок-коронка вказує на її водяне походження.'],
+     ['Мавка','Ні. Мавка — лісова дівчина «в ясно-зеленій одежі, з розпущеними чорними з зеленим полиском косами».'],
+     ['Килина','Ні. Килина носить червону хустку з торочками й намисто з дукачами, а не перловий вінок.']]},
+ {s:'sum',said:'А це моя подружка — ніжна й лагідна, живе серед жита.',q:'Зелена одіж на їй просвічує де-не-де крізь плащ золотого волосся, що вкриває всю її невеличку постать; на голові синій вінок з волошок, у волоссі заплутались рожеві квіти.',ask:'Хто це?',
+  o:[['Русалка','Ні. Русалка носить два вінки — зелений і перловий — та серпанок.'],
+     ['Доля','Ні. Доля — окремий образ драми, її тут не описано.'],
+     ['Мавка','Ні. У Мавки чорні коси із зеленим полиском, а тут — «плащ золотого волосся».'],
+     ['Русалка Польова','Так! Русалка Польова — подруга Мавки, ніжна й лагідна. Золоте волосся і волошки — барви літнього поля.']]},
+ {s:'sum',said:'Цей гість приходить навесні з повінню. Він не наш, хоч і з водяного роду.',q:'Молодий, дуже білявий, синьоокий, з буйними і разом плавкими рухами; одежа на ньому міниться барвами, від каламутно-жовтої до ясно-блакитної, і поблискує гострими злотистими іскрами.',ask:'Хто це?',
+  o:[['Той, що греблі рве','Правильно! Про нього кажуть: «Нерідний він, хоч водяного роду. / Зрадлива і лукава в нього вдача». Його одежа міниться барвами, як весняна вода.'],
+     ['Перелесник','Ні. Перелесник — вогняний дух у червоному, з чорними бровами.'],
+     ['Лукаш','Ні. Лукаш — чорнобривий хлопець у полотняній одежі.'],
+     ['Водяник','Ні. Водяник — «древній, сивий дід», а не молодий білявий хлопець.']]},
+ {s:'sum',said:'А ця жінка мене не злюбила. Їй потрібна невістка-господиня, а не мрійниця з лісу. Чуєте, що вона каже?',q:'Там є одна вдовиця — моторненька, — сама припитувалась через люди, то я сказала, що аби Лукаш був не від того…',ask:'Хто це говорить?',
+  o:[['Килина','Ні. Килина і є та «вдовиця», про яку тут ідеться, а говорить про неї інша людина.'],
+     ['Лукашева мати','Так! Мати Лукаша думає лише про матеріальне й шукає синові дбайливу господиню. Згодом, коли справжня вдача Килини розкриється, вона визнає, що Мавка була кращою.'],
+     ['Русалка Польова','Ні. Русалка Польова — лісова істота, подруга Мавки, вона не сватає Лукаша.'],
+     ['Пропасниця','Ні. Пропасниця — образ хвороби; вона не сватає Лукашеві вдовицю.']]},
+ {s:'sum',said:'А тепер — та, кого Лукаш обрав замість мене. Повна протилежність мені, вона бачить лише матеріальне. Про неї кажуть: «лукава, як видра», «хижа, наче рись».',q:'…молода повновида молодиця, в червоній хустці з торочками, в бурячковій спідниці, дрібно та рівно зафалдованій; намисто дзвонить дукачами на білій пухкій шиї…',ask:'Хто це?',
+  o:[['Лукашева мати','Ні. Мати Лукаша — літня жінка; вона лише сватає синові «моторненьку» вдовицю.'],
+     ['Русалка','Ні. Русалка — водяна істота з перловим вінком, а не молодиця з дукачами.'],
+     ['Килина','Правильно! Килина — вдова, дружина Лукаша. Спершу працьовита, бо хотіла вдало вийти заміж, але примітивна: усю увагу зосереджує на матеріальному. Саме вона закляла Мавку у вербу.'],
+     ['Пропасниця','Ні. Пропасниця — образ хвороби, а не нарядна молодиця.']]},
+ {s:'aut',said:'Прийшла осінь. Над трясовиною блимають вогники — обережно! Це вони заманюють людей у болото.',q:'Двоє маленьких, бліденьких діток у біленьких сорочечках…',ask:'Хто це?',
+  o:[['Хлопчик (син Килини)','Ні. Хлопчик — син Килини від першого шлюбу, звичайна дитина, а не дух.'],
+     ['Злидні','Ні. Злидні — «заморені істоти, в лахмітті», з вічним голодом на обличчі.'],
+     ['Потерчата','Так! Потерчата вогниками заманюють людей у трясовину. За народними уявленнями — це душі померлих нехрещених дітей.'],
+     ['Куць','Ні. Куць — «молоденький чортик-паничик», і він один, а тут двоє діток.']]},
+ {s:'aut',said:'Коли в хаті Лукаша згасла любов, туди прийшли вони — тихі й голодні.',q:'Малі, заморені істоти, в лахмітті, з вічним гризьким голодом на обличчі.',ask:'Хто це?',
+  o:[['Злидні','Правильно! Злидні уособлюють людську бідність. Вони з’являються там, де в домі немає ні любові, ні злагоди.'],
+     ['Потерчата','Ні. Потерчата — бліденькі дітки в біленьких сорочечках, а не істоти в лахмітті.'],
+     ['Доля','Ні. Доля — окремий образ, вона не уособлює голоду й бідності.'],
+     ['Перелесник','Ні. Перелесник — гарний вогняний хлопець, повний життя.']]},
+ {s:'aut',said:'Після зради Лукаша я втратила бажання жити, і мене забрав він — у темне підземелля.',q:'Страшне Марище.',ask:'Хто це?',
+  o:[['Лісовик','Ні. Лісовик оберігає лісових істот. Він навіть покарав Лукаша за зраду, а не забрав Мавку.'],
+     ['Водяник','Ні. Водяник — суворий, але справедливий дух води.'],
+     ['Той, що греблі рве','Ні. Він лукавий і зрадливий, але це весняний водяний дух, а не дух підземелля.'],
+     ['Той, що в скалі сидить','Так! Той, що в скалі сидить, — злий дух підземелля, який карає лісових істот за порушення законів. Мавку він забрав за стосунки з людиною. Та її кохання виявилося сильнішим: вона вирвалася, щоб урятувати Лукаша.']]}
+];
+
+const st=document.getElementById('stage'),fill=document.getElementById('fill'),cnt=document.getElementById('cnt');
+const $=id=>document.getElementById(id);
+let i=-1,score=0;
+
+/* scene build */
+const far=[[30,170,90],[120,190,80],[230,165,95],[340,185,85],[430,175,90],[880,180,85],[990,165,95],[1090,185,85],[1150,170,90]];
+$('far').innerHTML=far.map(([x,y,w])=>`<use href="#pine" x="${x}" y="${y}" width="${w}" height="${w*2.2}" opacity=".85"/>`).join('');
+const near=[['oak',-40,190,220],['pine',150,150,120],['oak',260,230,170],['pine',960,160,120],['oak',1030,200,210]];
+$('near').innerHTML=near.map(([k,x,y,w])=>`<use href="#${k}" x="${x}" y="${y}" width="${w}" height="${w*(k=='oak'?1.375:2.2)}"/>`).join('');
+let br='';for(let k=0;k<16;k++){const a=-1+k*2/15,x2=590+a*150,ln=120+Math.abs(a)*60;br+=`<path d="M590 255 Q${590+a*90} ${230} ${x2} ${255+ln}" fill="none" style="stroke:var(--wl)" stroke-width="${k%2?6:9}" stroke-linecap="round" opacity="${.65+(k%3)*.12}"/>`}
+$('wbr').innerHTML=br;
+const fc=['#ffd34d','#ff7eb6','#b98cff','#fff','#7fd0ff'];
+let fl='';for(let k=0;k<34;k++){const x=(k*37+11)%1200,y=470+((k*53)%60);fl+=`<g transform="translate(${x} ${y})"><path d="M0 0 V-14" stroke="#2f7a3a" stroke-width="2"/><circle cy="-16" r="${3+k%3}" fill="${fc[k%5]}"/></g>`}
+$('flowers').innerHTML=fl;
+let ff='';for(let k=0;k<22;k++){ff+=`<circle class="ff" cx="${(k*97+40)%1180}" cy="${200+(k*61)%220}" r="${2+k%3}" style="animation-delay:${(k*.37)%3}s"/>`}
+$('ffs').innerHTML=ff;
+
+function season(key,pos){
+ const S=SEASONS[key];
+ $('s1').setAttribute('stop-color',S.s[0]);$('s2').setAttribute('stop-color',S.s[1]);$('s3').setAttribute('stop-color',S.s[2]);
+ $('w1').setAttribute('stop-color',S.w[0]);$('w2').setAttribute('stop-color',S.w[1]);
+ const sc=$('scene');sc.style.setProperty('--l1',S.l1);sc.style.setProperty('--l3',S.l3);sc.style.setProperty('--wl',S.wl);
+ $('ground').setAttribute('fill',S.g);$('hill1').setAttribute('fill',S.h);
+ $('stars').setAttribute('opacity',S.st);$('sunc').setAttribute('fill',key=='fin'?'#eef0ff':'#fff6d6');
+ $('ffs').setAttribute('opacity',key=='spr'||key=='sum'?.5:1);
+ $('season').textContent=S.n;
+ $('mavka').style.transform=`translate(${pos}px,0)`;
+ curPos=pos;frame();
+}
+let curPos=110;
+const svg=document.querySelector('#scene svg');
+function frame(){const r=svg.getBoundingClientRect();if(!r.width)return;const vw=Math.min(1200,r.width/r.height*540);let x=0;if(vw<1200){x=Math.max(0,Math.min(1200-vw,curPos-vw*.4));svg.setAttribute('viewBox',`${x.toFixed(0)} 0 ${vw.toFixed(0)} 540`)}else svg.setAttribute('viewBox','0 0 1200 540')}
+const sro=new ResizeObserver(frame);sro.observe(svg);
+const posFor=n=>Math.round(110+n*(960/(Q.length+1)));
+
+function progress(){
+ const done=Math.max(0,i);fill.style.width=(i<0?0:i>=Q.length?100:done/Q.length*100)+'%';
+ cnt.textContent=i<0?'Початок':i>=Q.length?'Фінал':`Герой ${i+1} з ${Q.length}`;
+}
+
+function intro(){
+ i=-1;score=0;season('pro',posFor(0));progress();
+ st.innerHTML=`<div class="card say">${pill('Мавка розповідає про себе')}
+ <h2>Я — Мавка, і я поведу вас у ліс</h2>
+ <p>Я лісова дівчина з Полісся, з Волині. Люди кажуть про мене: <span class="q">«Як дівчина… Ба ні, як панна, бо й руки білі, і сама тоненька, і якось так убрана не по-наськи»</span>. Я ходжу <span class="q">«в ясно-зеленій одежі, з розпущеними чорними з зеленим полиском косами»</span>.</p>
+ <p>Навесні мене розбудила Лукашева сопілка, і <span class="q">«в ту хвилину огнисте диво сталось»</span> — у мені народилася душа:</p>
+ <div class="quote">«Ти душу дав мені, як гострий ніж / дає вербовій тихій гілці голос».</div>
+ <ul>
+  <li>Моя історія — драма-феєрія Лесі Українки, написана 1911 року на Кавказі за 10–12 днів.</li>
+  <li>Вона має пролог і три дії: рання весна — зародження кохання, пізнє літо — його розквіт, пізня осінь — згасання.</li>
+  <li>Я понад усе ціную волю: <span class="q">«Ну, як-таки щоб воля – та пропала? / Се так колись і вітер пропаде!»</span></li>
+ </ul>
+ <p class="ask">Ходімо стежкою. Я описуватиму тих, кого ми зустрінемо, а ви вгадуйте, хто це.</p>
+ <button class="btn" id="go">Іти в ліс ${CH}</button></div>`;
+ $('go').onclick=()=>{i=0;show()};
+}
+
+function show(){
+ const d=Q[i];season(d.s,posFor(i+1));progress();
+ st.innerHTML=`<div class="card say">${pill('Мавка описує героя')}
+ <p>${d.said}</p><div class="quote">«${d.q}»</div>
+ <p class="ask">${d.ask}</p>
+ <div class="opts">${d.o.map((o,k)=>`<button class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div>
+ <div id="res"></div></div>`;
+ st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+ st.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function answer(k){
+ const d=Q[i],right=d.o.findIndex(o=>/^(Так|Правильно)/.test(o[1]));
+ const ok=k===right;if(ok)score++;
+ st.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===right)b.classList.add('ok');else if(n===k)b.classList.add('no')});
+ $('res').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Ви вгадали! Мавка всміхається.':'Не зовсім. Правильна відповідь — '+d.o[right][0]+'.'}</p>
+ <ul class="ex">${d.o.map((o,n)=>`<li class="${n===right?'ok':''} ${n===k&&!ok?'pick':''}"><b>${o[0]}</b>${o[1]}</li>`).join('')}</ul>
+ <button class="btn" id="nx">${i<Q.length-1?'Далі в ліс':'До кінця пісні'} ${CH}</button>`;
+ $('nx').onclick=()=>{i++;i<Q.length?show():finale()};
+ $('nx').focus({preventScroll:true});
+}
+
+function finale(){
+ season('fin',590);progress();
+ st.innerHTML=`<div class="card say final">${pill('Мавка не зникла')}
+ <p>Ви дійшли зі мною до кінця. Кохання Лукаша згасло, і Килина закляла мене у вербу. Перелесник запалив дерево, щоб його не зрубали. Мати й Килина повернулися в село, а Лукаш залишився в зимовому лісі з моєю тінню і заснув навіки з усмішкою на вустах.</p>
+ <p>Та я не зникла. Чуєте мій голос у шелесті верби?</p>
+ <div class="big">«Ні! Я жива! Я буду вічно жити! Я в серці маю те, що не вмирає!»</div>
+ <p>У цьому — ідея «Лісової пісні»: найвищі людські цінності, щире кохання і краса душі, безсмертні.</p>
+ <p class="score">Ви впізнали ${score} з ${Q.length} героїв.</p>
+ <button class="btn" id="again">Пройти стежкою ще раз ${CH}</button></div>`;
+ $('again').onclick=()=>{intro();st.scrollIntoView({behavior:'smooth'})};
+}
+
+intro();
+}
+</script>
+</body>
+</html>
